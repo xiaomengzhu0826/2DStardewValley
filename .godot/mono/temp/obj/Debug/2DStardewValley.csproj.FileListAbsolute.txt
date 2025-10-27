@@ -1,0 +1,17 @@
+D:\Godot\Templates\2dStardewValley\.godot\mono\temp\bin\Debug\2DStardewValley.deps.json
+D:\Godot\Templates\2dStardewValley\.godot\mono\temp\bin\Debug\2DStardewValley.runtimeconfig.json
+D:\Godot\Templates\2dStardewValley\.godot\mono\temp\bin\Debug\2DStardewValley.dll
+D:\Godot\Templates\2dStardewValley\.godot\mono\temp\bin\Debug\2DStardewValley.pdb
+D:\Godot\Templates\2dStardewValley\.godot\mono\temp\bin\Debug\GodotSharp.dll
+D:\Godot\Templates\2dStardewValley\.godot\mono\temp\bin\Debug\GodotSharpEditor.dll
+D:\Godot\Templates\2dStardewValley\.godot\mono\temp\obj\Debug\2DStardewValley.csproj.AssemblyReference.cache
+D:\Godot\Templates\2dStardewValley\.godot\mono\temp\obj\Debug\2DStardewValley.GeneratedMSBuildEditorConfig.editorconfig
+D:\Godot\Templates\2dStardewValley\.godot\mono\temp\obj\Debug\2DStardewValley.AssemblyInfoInputs.cache
+D:\Godot\Templates\2dStardewValley\.godot\mono\temp\obj\Debug\2DStardewValley.AssemblyInfo.cs
+D:\Godot\Templates\2dStardewValley\.godot\mono\temp\obj\Debug\2DStardewValley.csproj.CoreCompileInputs.cache
+D:\Godot\Templates\2dStardewValley\.godot\mono\temp\obj\Debug\2DStarde.80ED4A60.Up2Date
+D:\Godot\Templates\2dStardewValley\.godot\mono\temp\obj\Debug\2DStardewValley.dll
+D:\Godot\Templates\2dStardewValley\.godot\mono\temp\obj\Debug\refint\2DStardewValley.dll
+D:\Godot\Templates\2dStardewValley\.godot\mono\temp\obj\Debug\2DStardewValley.pdb
+D:\Godot\Templates\2dStardewValley\.godot\mono\temp\obj\Debug\2DStardewValley.genruntimeconfig.cache
+D:\Godot\Templates\2dStardewValley\.godot\mono\temp\obj\Debug\ref\2DStardewValley.dll

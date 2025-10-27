@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://cyel2tomnqqxy"]
+
+[ext_resource type="Texture2D" uid="uid://d3vfc60t7xq7r" path="res://Assets/tilesets/decoration.png" id="1_6fefx"]
+[ext_resource type="Script" uid="uid://ccrsfp6q6i43a" path="res://Scenes/Levels/SimpleObject.cs" id="1_hsjaa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hsjaa"]
+size = Vector2(10.5, 8.5)
+
+[node name="SimpleObject" type="StaticBody2D"]
+y_sort_enabled = true
+script = ExtResource("1_hsjaa")
+
+[node name="Decoration" type="Sprite2D" parent="."]
+y_sort_enabled = true
+scale = Vector2(4, 4)
+texture = ExtResource("1_6fefx")
+hframes = 4
+vframes = 2
+frame = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(4, 4)
+shape = SubResource("RectangleShape2D_hsjaa")

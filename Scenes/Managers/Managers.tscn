@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://cl3g1tehqrwx1"]
+
+[ext_resource type="PackedScene" uid="uid://b2bng8vqwx5hq" path="res://Scenes/Managers/InputManager.tscn" id="1_0mrj2"]
+[ext_resource type="PackedScene" uid="uid://0jsdmwf7kywg" path="res://Scenes/Managers/UtilManager.tscn" id="2_7ktwl"]
+[ext_resource type="PackedScene" uid="uid://brddke5baonob" path="res://Scenes/Managers/AudioManager.tscn" id="3_b871k"]
+
+[node name="Managers" type="Node"]
+
+[node name="InputManager" parent="." instance=ExtResource("1_0mrj2")]
+
+[node name="UtilManager" parent="." instance=ExtResource("2_7ktwl")]
+
+[node name="AudioManager" parent="." instance=ExtResource("3_b871k")]

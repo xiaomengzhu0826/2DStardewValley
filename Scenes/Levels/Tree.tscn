@@ -1,0 +1,67 @@
+[gd_scene load_steps=8 format=3 uid="uid://daopeumqrrhce"]
+
+[ext_resource type="Script" uid="uid://635rclqc5gjb" path="res://Scenes/Levels/Tree.cs" id="1_7k3hd"]
+[ext_resource type="Shader" uid="uid://c5lyvd6c4x8l5" path="res://Scenes/Shader/flash.gdshader" id="2_r6rt8"]
+[ext_resource type="Texture2D" uid="uid://cym661otc6kjh" path="res://Assets/tilesets/trees_noshadow.png" id="3_udcj1"]
+[ext_resource type="Texture2D" uid="uid://dahacffulirf2" path="res://Assets/plants/stump.png" id="4_udcj1"]
+[ext_resource type="Texture2D" uid="uid://cckfwm7kppeud" path="res://Assets/tilesets/trees_shadows.png" id="5_bugtd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_udcj1"]
+resource_local_to_scene = true
+shader = ExtResource("2_r6rt8")
+shader_parameter/progress = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7k3hd"]
+size = Vector2(40, 45.5)
+
+[node name="Tree" type="StaticBody2D"]
+script = ExtResource("1_7k3hd")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_udcj1")
+position = Vector2(0, -52)
+scale = Vector2(4, 4)
+texture = ExtResource("3_udcj1")
+hframes = 2
+
+[node name="Stump" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_udcj1")
+position = Vector2(0, -10)
+scale = Vector2(4, 4)
+texture = ExtResource("4_udcj1")
+
+[node name="Shadows" type="Sprite2D" parent="."]
+z_index = -4
+position = Vector2(1, -51)
+scale = Vector2(4, 4)
+texture = ExtResource("5_bugtd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -15.25)
+shape = SubResource("RectangleShape2D_7k3hd")
+
+[node name="ApplePositions" type="Node2D" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="ApplePositions"]
+position = Vector2(-30, -44)
+
+[node name="Marker2D2" type="Marker2D" parent="ApplePositions"]
+position = Vector2(-10, -71)
+
+[node name="Marker2D3" type="Marker2D" parent="ApplePositions"]
+position = Vector2(14, -42)
+
+[node name="Marker2D4" type="Marker2D" parent="ApplePositions"]
+position = Vector2(25, -66)
+
+[node name="Marker2D5" type="Marker2D" parent="ApplePositions"]
+position = Vector2(-1, -55)
+
+[node name="Marker2D6" type="Marker2D" parent="ApplePositions"]
+position = Vector2(-34, -66)
+
+[node name="Marker2D7" type="Marker2D" parent="ApplePositions"]
+position = Vector2(37, -46)
+
+[node name="Apples" type="Node2D" parent="."]

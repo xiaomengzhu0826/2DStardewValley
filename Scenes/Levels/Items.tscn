@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://qyt0wdclya77"]
+
+[ext_resource type="Texture2D" uid="uid://3pkldf7cfcvi" path="res://Assets/ui/objects.png" id="1_asd0h"]
+[ext_resource type="Script" uid="uid://b2bkifeksyo23" path="res://Scenes/Levels/Items.cs" id="1_n2m27"]
+
+[node name="Items" type="StaticBody2D" node_paths=PackedStringArray("_sprite2D", "_collision")]
+y_sort_enabled = true
+script = ExtResource("1_n2m27")
+_sprite2D = NodePath("Sprite2D")
+_collision = NodePath("CollisionShape2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(4, 4)
+texture = ExtResource("1_asd0h")
+centered = false
+hframes = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(64, 64)

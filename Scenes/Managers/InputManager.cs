@@ -1,0 +1,79 @@
+using Godot;
+using System;
+using System.Collections.Generic;
+
+public partial class InputManager : Node
+{
+    public static InputManager Instance { get; private set; }
+
+    public override void _Ready()
+    {
+        Instance = this;
+    }
+    //InputManager.IsActionJustPressed(UtilManager.ControlScheme.P1, InputManager.InputType.TOOL_FORWARD)
+    public enum InputType { LEFT, RIGHT, UP, DOWN, ACTION, ATTACK, TOOL_FORWARD, TOOL_BACKWARD ,UI_FOCUS_NEXT,SEED_TOGGLE,PLANT,BUILD,UI_TEXT_BACKSPACE,UI_CANCEL}
+
+    public static readonly Dictionary<UtilManager.ControlScheme, Dictionary<InputType, string>> INPUT_MAP = new()
+    {
+        {
+            UtilManager.ControlScheme.P1, new Dictionary<InputType, string>
+            {
+                { InputType.LEFT, "p1_left" },
+                { InputType.RIGHT, "p1_right" },
+                { InputType.UP, "p1_up" },
+                { InputType.DOWN, "p1_down" },
+                { InputType.ACTION, "p1_action" },
+                { InputType.TOOL_FORWARD, "tool_forward" },
+                { InputType.TOOL_BACKWARD, "tool_backward" },
+                { InputType.UI_FOCUS_NEXT, "ui_focus_next" },
+                { InputType.SEED_TOGGLE, "p1_seed_toggle" },
+                { InputType.PLANT, "p1_plant" },
+                { InputType.BUILD, "p1_build" },
+                { InputType.UI_TEXT_BACKSPACE, "ui_text_backspace" },
+                { InputType.UI_CANCEL, "ui_cancel" },
+            }
+        },
+        {
+            UtilManager.ControlScheme.P2, new Dictionary<InputType, string>
+            {
+                { InputType.LEFT, "p2_left" },
+                { InputType.RIGHT, "p2_right" },
+                { InputType.UP, "p2_up" },
+                { InputType.DOWN, "p2_down" },
+            }
+        },
+    };
+
+    public static Vector2 GetInputVector(UtilManager.ControlScheme scheme)
+    {
+        Dictionary<InputType, string> map = INPUT_MAP[scheme];
+        return Input.GetVector(map[InputType.LEFT], map[InputType.RIGHT], map[InputType.UP], map[InputType.DOWN]);
+    }
+
+    public static bool IsActionPressed(UtilManager.ControlScheme scheme, InputType action)
+    {
+        return Input.IsActionPressed(INPUT_MAP[scheme][action]);
+    }
+
+    public static bool IsActionJustPressed(UtilManager.ControlScheme scheme, InputType action)
+    {
+        return Input.IsActionJustPressed(INPUT_MAP[scheme][action]);
+    }
+
+    public static bool IsActionJustReleased(UtilManager.ControlScheme scheme, InputType action)
+    {
+        return Input.IsActionJustReleased(INPUT_MAP[scheme][action]);
+    }
+
+    public static float GetHorizontalAxis(UtilManager.ControlScheme scheme)
+    {
+        Dictionary<InputType, string> map = INPUT_MAP[scheme];
+        return Input.GetAxis(map[InputType.LEFT], map[InputType.RIGHT]);
+    }
+
+    public static int GetToolAxis(UtilManager.ControlScheme scheme)
+    {
+        Dictionary<InputType, string> map = INPUT_MAP[scheme];
+        return (int)Input.GetAxis(map[InputType.TOOL_FORWARD], map[InputType.TOOL_BACKWARD]);
+    }
+}

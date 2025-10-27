@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://0jsdmwf7kywg"]
+
+[ext_resource type="Script" uid="uid://dxobnf12023po" path="res://Scenes/Managers/UtilManager.cs" id="1_rv4e1"]
+
+[node name="UtilManager" type="Node"]
+script = ExtResource("1_rv4e1")

@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://fcwk134yf7iw"]
+
+[ext_resource type="Script" uid="uid://dgvqud7x3ie2e" path="res://Scenes/Levels/BuildOverlay.cs" id="1_61v8t"]
+[ext_resource type="Texture2D" uid="uid://3pkldf7cfcvi" path="res://Assets/ui/objects.png" id="1_h4s4t"]
+
+[node name="BuildOverlay" type="Node2D"]
+script = ExtResource("1_61v8t")
+
+[node name="PreviewSprite" type="Sprite2D" parent="."]
+scale = Vector2(4, 4)
+texture = ExtResource("1_h4s4t")
+offset = Vector2(16, 16)
+hframes = 7
+frame = 2

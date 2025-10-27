@@ -1,0 +1,131 @@
+[gd_scene load_steps=12 format=3 uid="uid://bb5lcfmlue4jn"]
+
+[ext_resource type="Script" uid="uid://bhqpyo6s2obem" path="res://Scenes/Characters/Blob.cs" id="1_l8c2e"]
+[ext_resource type="Texture2D" uid="uid://7gnm06d46nfg" path="res://Assets/characters/blob.png" id="1_mxm0n"]
+[ext_resource type="Shader" uid="uid://c5lyvd6c4x8l5" path="res://Scenes/Shader/flash.gdshader" id="2_fd8kn"]
+[ext_resource type="AudioStream" uid="uid://b1bpbu1umofg5" path="res://Assets/audio/slime.ogg" id="4_fa3pw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fa3pw"]
+resource_local_to_scene = true
+shader = ExtResource("2_fd8kn")
+shader_parameter/progress = 0.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l8c2e"]
+radius = 26.305893
+
+[sub_resource type="Animation" id="Animation_fd8kn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_fa3pw"]
+resource_name = "explode"
+length = 1.4
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [7, 8, 9, 10, 11, 12, 13]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.7),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_l8c2e"]
+resource_name = "move"
+length = 0.8
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [3, 4, 5, 6]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fa3pw"]
+_data = {
+&"RESET": SubResource("Animation_fd8kn"),
+&"explode": SubResource("Animation_fa3pw"),
+&"move": SubResource("Animation_l8c2e")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fd8kn"]
+radius = 40.60788
+
+[node name="Blob" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_l8c2e")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_fa3pw")
+position = Vector2(0, -2)
+scale = Vector2(4, 4)
+texture = ExtResource("1_mxm0n")
+hframes = 14
+vframes = 4
+frame = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_l8c2e")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_fa3pw")
+}
+autoplay = "move"
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_fd8kn")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_fa3pw")

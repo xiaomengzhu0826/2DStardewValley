@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://b2bng8vqwx5hq"]
+
+[ext_resource type="Script" uid="uid://fa4c2i87752o" path="res://Scenes/Managers/InputManager.cs" id="1_pphpt"]
+
+[node name="InputManager" type="Node"]
+script = ExtResource("1_pphpt")

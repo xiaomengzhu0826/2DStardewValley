@@ -1,0 +1,30 @@
+[gd_scene load_steps=2 format=3 uid="uid://brddke5baonob"]
+
+[ext_resource type="Script" uid="uid://cgjiktertvsfs" path="res://Scenes/Managers/AudioManager.cs" id="1_tyob0"]
+
+[node name="AudioManager" type="Node"]
+script = ExtResource("1_tyob0")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
+bus = &"Music"
+
+[node name="SFXPlayer1" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
+
+[node name="SFXPlayer2" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
+
+[node name="SFXPlayer3" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
+
+[node name="SpecialSFXPlayer1" type="AudioStreamPlayer" parent="."]
+volume_db = -15.0
+bus = &"SFX"
+
+[node name="SpecialSFXPlayer2" type="AudioStreamPlayer" parent="."]
+volume_db = -15.0
+bus = &"SFX"
+
+[node name="SpecialSFXPlayer3" type="AudioStreamPlayer" parent="."]
+volume_db = -15.0
+bus = &"SFX"

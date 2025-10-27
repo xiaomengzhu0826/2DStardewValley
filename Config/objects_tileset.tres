@@ -1,0 +1,11 @@
+[gd_resource type="TileSet" load_steps=4 format=3 uid="uid://cf2mxx8wlrc8s"]
+
+[ext_resource type="PackedScene" uid="uid://daopeumqrrhce" path="res://Scenes/Levels/Tree.tscn" id="1_nwc4y"]
+[ext_resource type="PackedScene" uid="uid://cyel2tomnqqxy" path="res://Scenes/Levels/SimpleObject.tscn" id="2_1jl6a"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_63pii"]
+scenes/1/scene = ExtResource("1_nwc4y")
+scenes/2/scene = ExtResource("2_1jl6a")
+
+[resource]
+sources/0 = SubResource("TileSetScenesCollectionSource_63pii")

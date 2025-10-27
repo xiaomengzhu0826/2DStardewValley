@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://b1m1v2q264k3d"]
+
+[ext_resource type="Script" uid="uid://wbvt47fxti4i" path="res://Scenes/Levels/Plant.cs" id="1_7jlgd"]
+[ext_resource type="Texture2D" uid="uid://lcymer2isb2i" path="res://Assets/plants/corn.png" id="1_a3fia"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7jlgd"]
+radius = 23.0
+height = 116.0
+
+[node name="Plant" type="StaticBody2D"]
+script = ExtResource("1_7jlgd")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -16)
+scale = Vector2(4, 4)
+texture = ExtResource("1_a3fia")
+hframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -16)
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(0, -16)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CapsuleShape2D_7jlgd")

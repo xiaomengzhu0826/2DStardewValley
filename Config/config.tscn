@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cwits38xw70xr"]
+
+[ext_resource type="Script" uid="uid://baxwpp6oc3upc" path="res://Config/Config.cs" id="1_1uukg"]
+
+[node name="Config" type="Node"]
+script = ExtResource("1_1uukg")
